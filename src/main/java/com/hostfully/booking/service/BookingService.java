@@ -143,8 +143,11 @@ public class BookingService {
                 propertyId, startDate, endDate, excludeBookingId);
 
         if (!overlappingBookings.isEmpty()) {
-            throw new BookingConflictException(
-                    "The requested dates overlap with an existing booking for this property");
+            Booking existingBooking = overlappingBookings.get(0);
+            String message = String.format(
+                    "The requested dates overlap with an existing booking for this property (%s to %s)",
+                    existingBooking.getStartDate(), existingBooking.getEndDate());
+            throw new BookingConflictException(message);
         }
 
         // Check for overlapping blocks
@@ -152,8 +155,11 @@ public class BookingService {
                 propertyId, startDate, endDate, null);
 
         if (!overlappingBlocks.isEmpty()) {
-            throw new BookingConflictException(
-                    "The requested dates overlap with a block period for this property");
+            Block existingBlock = overlappingBlocks.get(0);
+            String message = String.format(
+                    "The requested dates overlap with an existing block for this property (%s to %s)",
+                    existingBlock.getStartDate(), existingBlock.getEndDate());
+            throw new BookingConflictException(message);
         }
     }
 
