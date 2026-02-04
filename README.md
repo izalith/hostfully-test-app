@@ -57,3 +57,18 @@ the following simplifications were made in the project:
 * Take care of timezone differences between local and server environments
 * I18N support if needed
 * Cover negative test cases for REST API
+* Users management API
+* Properties management API
+
+### Launching the application
+1. Build the project using Gradle: `./gradlew build`
+2. Run the application: `./gradlew bootRun`
+3. Access the application at `http://localhost:8080`
+4. Use the following credentials for basic authentication:
+   a.  - Username: `Host`
+       - Password: `password`
+   b.  - Username: `Traveller`
+       - Password: `password`
+5. Predefined properties are defined in the /resources/data.sql file.
+6. Use tools like Postman or curl to interact with the REST API endpoints for bookings and blocks.
+    open-api schema is available at `http://localhost:8080/v3/api-docs`
